@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Proxies - Metsi Access</title>
+</head>
+<body>
+    <h1>Manage Proxies</h1>
+    
+    <p>
+        <a href="/">Home</a> |
+        <a href="/dashboard/">Dashboard</a> |
+        <a href="/proxies/">Proxies</a> |
+        <a href="/notifications/">Notifications</a> |
+        <a href="/logout/">Logout</a>
+    </p>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
+    <h2>Add a Proxy</h2>
+    <p>A proxy can collect water on your behalf when you're not home</p>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label>Full Name:</label>
+            <input type="text" name="name" required placeholder="e.g., Thabo Dlamini">
+        </p>
+        <p>
+            <label>Phone Number:</label>
+            <input type="text" name="phone" required placeholder="e.g., 0712345678">
+        </p>
+        <button type="submit">Add Proxy</button>
+    </form>
+    
+    <h2>Your Proxies</h2>
+    {% if proxies %}
+        <ul>
+            {% for proxy in proxies %}
+                <li>
+                    <strong>{{ proxy.name }}</strong> - {{ proxy.phone }}
+                    <a href="/proxies/delete/{{ proxy.id }}/" onclick="return confirm('Remove this proxy?')">[Remove]</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No proxies added yet</p>
+    {% endif %}
+</body>
+</html>

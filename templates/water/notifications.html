@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notifications - Metsi Access</title>
+</head>
+<body>
+    <h1>Notifications</h1>
+    
+    <p>
+        <a href="/">Home</a> |
+        <a href="/dashboard/">Dashboard</a> |
+        <a href="/proxies/">Proxies</a> |
+        <a href="/notifications/">Notifications</a> |
+        <a href="/logout/">Logout</a>
+    </p>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
+    {% if notifications %}
+        {% for notification in notifications %}
+            <div style="border-bottom: 1px solid #ccc; padding: 10px; margin: 5px; {% if not notification.is_read %}background: #e3f2fd;{% endif %}">
+                <p>{{ notification.message }}</p>
+                <small>{{ notification.created_at }}</small>
+                {% if not notification.is_read %}
+                    <span style="background: blue; color: white; padding: 2px 5px;">NEW</span>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No notifications yet</p>
+    {% endif %}
+</body>
+</html>

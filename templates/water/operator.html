@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Operator Panel - Metsi Access</title>
+</head>
+<body>
+    <h1>Operator Panel</h1>
+    
+    <p>
+        <a href="/">Home</a> |
+        <a href="/dashboard/">Dashboard</a> |
+        <a href="/operator/">Operator</a> |
+        <a href="/logout/">Logout</a>
+    </p>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
+    <h2>Manage Water Distribution</h2>
+    
+    {% for section in sections %}
+        <div style="border: 1px solid #333; margin: 15px; padding: 15px;">
+            <h3>{{ section.name }}</h3>
+            
+            {% for status in water_statuses %}
+                {% if status.section.id == section.id %}
+                    {% if status.is_available %}
+                        <p style="color: green; font-size: 20px;">✅ WATER AVAILABLE</p>
+                    {% else %}
+                        <p style="color: red; font-size: 20px;">❌ NO WATER</p>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+            
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="section_id" value="{{ section.id }}">
+                
+                {% for status in water_statuses %}
+                    {% if status.section.id == section.id %}
+                        {% if status.is_available %}
+                            <button type="submit" name="action" value="turn_off">Turn Water OFF</button>
+                            <button type="submit" name="action" value="serve_next">Serve Next Person</button>
+                        {% else %}
+                            <button type="submit" name="action" value="turn_on">Turn Water ON</button>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            </form>
+            
+            {% for id, data in queue_data.items %}
+                {% if id == section.id %}
+                    <p>Waiting in queue: {{ data.waiting }} people</p>
+                    <p>Served today: {{ data.served }} people</p>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endfor %}
+</body>
+</html>

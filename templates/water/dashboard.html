@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Metsi Access</title>
+</head>
+<body>
+    <h1>Metsi Access</h1>
+    <p>Welcome, {{ user.username }}</p>
+    
+    <p>
+        <a href="/">Home</a> |
+        <a href="/dashboard/">Dashboard</a> |
+        <a href="/proxies/">Proxies</a> |
+        <a href="/notifications/">Notifications</a> |
+        {% if user.is_staff %}
+            <a href="/operator/">Operator Panel</a> |
+        {% endif %}
+        <a href="/logout/">Logout</a>
+    </p>
+    
+    <h2>Water Status - {{ resident.section.name }}</h2>
+    
+    {% if water_status and water_status.is_available %}
+        <p style="color: green; font-size: 24px;">✅ WATER IS AVAILABLE NOW!</p>
+        {% if not current_queue %}
+            <a href="/join-queue/" style="background: green; color: white; padding: 10px; text-decoration: none;">Join Queue Now</a>
+        {% endif %}
+    {% else %}
+        <p style="color: red; font-size: 24px;">❌ No water available at the moment</p>
+    {% endif %}
+    
+    {% if current_queue %}
+        <h2>Your Queue Position</h2>
+        <p style="font-size: 48px; font-weight: bold;">#{{ current_queue.ticket_number }}</p>
+        <p>People ahead of you: <strong>{{ people_ahead }}</strong></p>
+        <p>You will be notified when it's your turn</p>
+    {% endif %}
+    
+    <h2>Your Information</h2>
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Section:</strong> {{ resident.section.name }}</p>
+    <p><strong>Phone:</strong> {{ resident.phone|default:"Not provided" }}</p>
+    <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+</body>
+</html>

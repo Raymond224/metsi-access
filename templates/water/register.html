@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Metsi Access</title>
+</head>
+<body>
+    <h1>Metsi Access - Register</h1>
+    
+    <p><a href="/">Home</a> | <a href="/login/">Login</a></p>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: {% if message.tags == 'error' %}red{% else %}green{% endif %};">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label>Username:</label>
+            <input type="text" name="username" required>
+        </p>
+        <p>
+            <label>Email:</label>
+            <input type="email" name="email" required>
+        </p>
+        <p>
+            <label>Phone Number:</label>
+            <input type="text" name="phone" required placeholder="e.g., 0712345678">
+        </p>
+        <p>
+            <label>Section:</label>
+            <select name="section" required>
+                <option value="">Select your section</option>
+                {% for section in sections %}
+                    <option value="{{ section.id }}">{{ section.name }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>
+            <label>Password:</label>
+            <input type="password" name="password1" required>
+        </p>
+        <p>
+            <label>Confirm Password:</label>
+            <input type="password" name="password2" required>
+        </p>
+        <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="/login/">Login here</a></p>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Metsi Access</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .nav {
+            background-color: #34495e;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .status-on {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status-off {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .queue-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #3498db;
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-success {
+            background-color: #28a745;
+        }
+        .btn-danger {
+            background-color: #dc3545;
+        }
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+        .info-row {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Metsi Access</h1>
+        <p>Welcome, {{ user.username }}</p>
+    </div>
+    
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/proxies/">Proxies</a>
+        <a href="/notifications/">Notifications</a>
+        {% if user.is_staff %}
+            <a href="/operator/">Operator Panel</a>
+        {% endif %}
+        <a href="/logout/">Logout</a>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Water Status - {{ resident.section.name }}</h2>
+            {% if water_status and water_status.is_available %}
+                <div class="status status-on">
+                    ✅ WATER IS AVAILABLE NOW!
+                </div>
+                {% if not current_queue %}
+                    <div style="text-align: center; margin-top: 15px;">
+                        <a href="/join-queue/" class="btn btn-success">Join Queue Now</a>
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="status status-off">
+                    ❌ No water available at the moment
+                </div>
+                <p style="margin-top: 10px; text-align: center;">Check back later or wait for notification</p>
+            {% endif %}
+        </div>
+        
+        {% if current_queue %}
+        <div class="card">
+            <h2>Your Queue Position</h2>
+            <div class="queue-number">#{{ current_queue.ticket_number }}</div>
+            <p style="text-align: center;">People ahead of you: <strong>{{ people_ahead }}</strong></p>
+            <p style="text-align: center; color: #666;">You will be notified when it's your turn</p>
+            <div style="background: #ecf0f1; height: 20px; border-radius: 10px; margin-top: 10px;">
+                {% with total=people_ahead|add:1 %}
+                    <div style="background: #3498db; width: {% widthratio 1 total 100 %}%; height: 20px; border-radius: 10px;"></div>
+                {% endwith %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="card">
+            <h2>Your Information</h2>
+            <div class="info-row"><strong>Username:</strong> {{ user.username }}</div>
+            <div class="info-row"><strong>Section:</strong> {{ resident.section.name }}</div>
+            <div class="info-row"><strong>Phone:</strong> {{ resident.phone|default:"Not provided" }}</div>
+            <div class="info-row"><strong>Email:</strong> {{ user.email|default:"Not provided" }}</div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Metsi Access - Community Water Management</p>
+    </div>
+</body>
+</html>

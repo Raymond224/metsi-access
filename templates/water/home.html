@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Metsi Access - Home</title>
+</head>
+<body>
+    <h1>💧 Metsi Access</h1>
+    <p>Community Water Management System</p>
+    
+    <p>
+        <a href="/">Home</a> |
+        {% if user.is_authenticated %}
+            <a href="/dashboard/">Dashboard</a> |
+            <a href="/proxies/">Proxies</a> |
+            <a href="/notifications/">Notifications</a> |
+            {% if user.is_staff %}
+                <a href="/operator/">Operator Panel</a> |
+            {% endif %}
+            <a href="/logout/">Logout ({{ user.username }})</a>
+        {% else %}
+            <a href="/login/">Login</a> |
+            <a href="/register/">Register</a>
+        {% endif %}
+    </p>
+    
+    <h2>Fair Water Access for Everyone</h2>
+    <p>Join the digital queue, get notified when water is available, and never miss your turn</p>
+    
+    <h3>Our Sections</h3>
+    {% for section in sections %}
+        <div style="border:1px solid #ccc; padding:10px; margin:5px; display:inline-block;">
+            <h3>{{ section.name }}</h3>
+        </div>
+    {% endfor %}
+    
+    <h3>How It Works</h3>
+    <ol>
+        <li>Register with your section and phone number</li>
+        <li>When water is available, join the digital queue</li>
+        <li>Get notified when it's your turn</li>
+        <li>Add proxies to collect water when you're not home</li>
+    </ol>
+</body>
+</html>
